@@ -4,7 +4,7 @@ steps:
     args:
       - 'build'
       - '-t'
-      - '$_LOCATION-docker.pkg.dev/$PROJECT_ID/$_REPO_NAME/workpay-app:$COMMIT_SHA'
+      - '$_LOCATION-docker.pkg.dev/$PROJECT_ID/$_REPO_NAME/workpay-app:${_COMMIT_SHA}'
       - '-t'
       - '$_LOCATION-docker.pkg.dev/$PROJECT_ID/$_REPO_NAME/workpay-app:latest'
       - '.'
@@ -13,7 +13,7 @@ steps:
     id: 'Push Commit SHA Tag to Artifact Registry'
     args:
       - 'push'
-      - '$_LOCATION-docker.pkg.dev/$PROJECT_ID/$_REPO_NAME/workpay-app:$COMMIT_SHA'
+      - '$_LOCATION-docker.pkg.dev/$PROJECT_ID/$_REPO_NAME/workpay-app:${_COMMIT_SHA}'
 
   - name: 'gcr.io/cloud-builders/docker'
     id: 'Push Latest Tag to Artifact Registry'
@@ -28,15 +28,18 @@ steps:
       - 'run'
       - 'deploy'
       - '$_SERVICE_NAME'
-      - '--image=$_LOCATION-docker.pkg.dev/$PROJECT_ID/$_REPO_NAME/workpay-app:$COMMIT_SHA'
+      - '--image=$_LOCATION-docker.pkg.dev/$PROJECT_ID/$_REPO_NAME/workpay-app:${_COMMIT_SHA}'
       - '--region=$_LOCATION'
       - '--no-allow-unauthenticated'
+      - '--add-cloudsql-instances=project-fbc7414d-d935-4907-9cb:asia-south1:workpay-postgres-db'
+      - '--set-env-vars=POSTGRES_HOST=/cloudsql/project-fbc7414d-d935-4907-9cb:asia-south1:workpay-postgres-db,POSTGRES_USER=workpay_user,POSTGRES_PASSWORD=WorkpaySecurePass123!,POSTGRES_DB=workpay_db,DB_HOST=/cloudsql/project-fbc7414d-d935-4907-9cb:asia-south1:workpay-postgres-db,DB_USER=workpay_user,DB_PASSWORD=WorkpaySecurePass123!,DB_NAME=workpay_db,NODE_ENV=production'
 
 substitutions:
   _LOCATION: 'asia-south1'
   _REPO_NAME: 'workpay-repo'
   _SERVICE_NAME: 'workpay-app-service'
+  _COMMIT_SHA: 'latest' # Falls back to 'latest' for manual gcloud submits
 
 images:
-  - '$_LOCATION-docker.pkg.dev/$PROJECT_ID/$_REPO_NAME/workpay-app:$COMMIT_SHA'
+  - '$_LOCATION-docker.pkg.dev/$PROJECT_ID/$_REPO_NAME/workpay-app:${_COMMIT_SHA}'
   - '$_LOCATION-docker.pkg.dev/$PROJECT_ID/$_REPO_NAME/workpay-app:latest'

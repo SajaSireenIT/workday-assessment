@@ -78,21 +78,21 @@ resource "google_cloud_run_v2_service" "app" {
       }
 
       env {
-        name  = "DB_USER"
-        value = var.db_user
-      }
+        name  = "POSTGRES_USER"
+        value = "workpay_user"
+        }
       env {
-        name  = "DB_PASSWORD"
+        name  = "POSTGRES_PASSWORD"
         value = var.db_password
-      }
+        }
       env {
-        name  = "DB_NAME"
-        value = google_sql_database.database.name
-      }
+        name  = "POSTGRES_DB"
+        value = "workpay_db"
+        }
       env {
-        name  = "DB_HOST"
-        value = "/cloudsql/${google_sql_database_instance.postgres.connection_name}"
-      }
+        name  = "POSTGRES_HOST"
+        value = "/cloudsql/project-fbc7414d-d935-4907-9cb:asia-south1:workpay-postgres-db"
+}
 
       volume_mounts {
         name       = "cloudsql"
