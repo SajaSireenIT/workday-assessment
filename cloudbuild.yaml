@@ -34,6 +34,9 @@ steps:
       - '--add-cloudsql-instances=project-fbc7414d-d935-4907-9cb:asia-south1:workpay-postgres-db'
       - '--set-env-vars=POSTGRES_HOST=/cloudsql/project-fbc7414d-d935-4907-9cb:asia-south1:workpay-postgres-db,POSTGRES_USER=workpay_user,POSTGRES_PASSWORD=WorkpaySecurePass123!,POSTGRES_DB=workpay_db,DB_HOST=/cloudsql/project-fbc7414d-d935-4907-9cb:asia-south1:workpay-postgres-db,DB_USER=workpay_user,DB_PASSWORD=WorkpaySecurePass123!,DB_NAME=workpay_db,NODE_ENV=production'
 
+options:
+  logging: CLOUD_LOGGING_ONLY
+
 substitutions:
   _LOCATION: 'asia-south1'
   _REPO_NAME: 'workpay-repo'
