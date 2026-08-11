@@ -45,3 +45,5 @@ substitutions:
 images:
   - '$_LOCATION-docker.pkg.dev/$PROJECT_ID/$_REPO_NAME/workpay-app:$COMMIT_SHA'
   - '$_LOCATION-docker.pkg.dev/$PROJECT_ID/$_REPO_NAME/workpay-app:latest'
+
+#test run
